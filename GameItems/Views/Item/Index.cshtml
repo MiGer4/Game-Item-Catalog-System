@@ -1,0 +1,58 @@
+@model IEnumerable<GameItems.Models.Item>
+
+@{
+    ViewData["Title"] = "Каталог Предметів";
+}
+
+<h1>Каталог Предметів</h1>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Створити Новий предмет</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gold)
+            </th>
+            <th>
+                Рідкість
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Gold)
+                </td>
+                <td>
+                    <span style="color: @item.Rarity.Color;">
+                        @Html.DisplayFor(modelItem => item.Rarity.Name)
+                    </span>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" title="Деталі" class="btn btn-sm btn-info">
+                        <i class="fas fa-eye"></i>
+                    </a>
+
+                    <a asp-action="Edit" asp-route-id="@item.Id" title="Редагувати" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" title="Видалити" class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
